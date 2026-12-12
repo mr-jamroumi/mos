@@ -4,9 +4,9 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   Bell, BookOpen, CalendarDays, ChevronDown, ChevronLeft, ChevronRight,
   CircleDollarSign, CreditCard, GraduationCap, LayoutDashboard, LineChart, Menu,
-  MessageCircle, MoreHorizontal, Paperclip, Play, Search, Settings,
+  MessageCircle, MoreHorizontal, Moon, Paperclip, Play, Search, Settings,
   Radio, ShieldCheck, Star, TrendingUp, Users, X, Volume2, Maximize,
-  Settings2, Send, Pin, Upload, CheckCircle2, Clock3,
+  Settings2, Send, Pin, Sun, Upload, CheckCircle2, Clock3,
   ClipboardCheck, FileText, Award, WalletCards, Video, UserRound,
 } from "lucide-react";
 import {
@@ -179,6 +179,7 @@ export default function MostaqbalekApp() {
   const [view, setView] = useState<View>("dashboard");
   const [lang, setLang] = useState("FR");
   const [rtl, setRtl] = useState(false);
+  const [darkMode, setDarkMode] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const profileMenuRef = useRef<HTMLDivElement>(null);
@@ -241,6 +242,8 @@ export default function MostaqbalekApp() {
     setToast(message);
     window.setTimeout(() => setToast(""), 2600);
   };
+
+  const toggleDarkMode = () => setDarkMode((current) => !current);
 
   const toggleSidebar = () => {
     const currentState = sidebarExpanded ?? window.innerWidth > 1100;
@@ -463,7 +466,7 @@ export default function MostaqbalekApp() {
 
   return (
     <>
-    <div className={`app-shell${sidebarExpanded === true ? " sidebar-expanded" : sidebarExpanded === false ? " sidebar-collapsed" : ""}`}>
+    <div className={`app-shell${sidebarExpanded === true ? " sidebar-expanded" : sidebarExpanded === false ? " sidebar-collapsed" : ""}${darkMode ? " dark-mode" : ""}`}>
       {menuOpen && <button className="menu-backdrop" aria-label="Fermer" onClick={() => setMenuOpen(false)} />}
       <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
         <div className="sidebar-head">
@@ -528,6 +531,9 @@ export default function MostaqbalekApp() {
             <div className="lang-switch">
               {["FR", "EN", "AR"].map((item) => <button key={item} className={lang === item ? "active" : ""} onClick={() => { setLang(item); setRtl(item === "AR"); }}>{item}</button>)}
             </div>
+            <button className="icon-btn theme-toggle" type="button" onClick={toggleDarkMode} aria-label={darkMode ? "Activer le mode clair" : "Activer le mode sombre"} aria-pressed={darkMode} title={darkMode ? "Mode clair" : "Mode sombre"}>
+              {darkMode ? <Sun size={19} /> : <Moon size={19} />}
+            </button>
             <button className="icon-btn notification" onClick={() => enterView("notifications")} aria-label="Ouvrir les notifications"><Bell size={19} /><i /></button>
             <div className="top-account">
               <span><strong>{role === "student" ? "Aya Bennani" : role === "teacher" ? "Yassine Amrani" : "Administrateur"}</strong><small>{roleTitles[role]}</small></span>
